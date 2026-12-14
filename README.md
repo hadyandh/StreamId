@@ -7,6 +7,9 @@ Repository ekstensi CloudStream 3 buatan sendiri untuk streaming konten berbahas
 | Ekstensi | Bahasa | Kategori | Sumber |
 | :--- | :---: | :--- | :--- |
 | **Kuronime** | `id` | Anime, AnimeMovie, OVA | `https://kuronime.sbs` |
+| **Otakudesu** | `id` | Anime, AnimeMovie, OVA | `https://otakudesu.show` |
+| **Samehadaku** | `id` | Anime, AnimeMovie, OVA | `https://samehadaku.li` |
+| **Oploverz** | `id` | Anime, AnimeMovie, OVA | `https://oploverz.xin` |
 
 ---
 
@@ -22,7 +25,7 @@ Setelah repository ini di-push ke GitHub dan workflow GitHub Actions selesai ber
      ```text
      https://raw.githubusercontent.com/hadyandh/StreamId/builds/repo.json
      ```
-4. Tekan **Add / Download**, lalu instal ekstensi **Kuronime**.
+4. Tekan **Add / Download**, lalu instal ekstensi yang diinginkan (**Kuronime**, **Otakudesu**, **Samehadaku**, **Oploverz**).
 
 ---
 
