@@ -5,11 +5,14 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.lagradost.cloudstream3.*
 import com.lagradost.cloudstream3.LoadResponse.Companion.addTrailer
+import com.lagradost.cloudstream3.extractors.DoodLaExtractor
+import com.lagradost.cloudstream3.extractors.VidHidePro
 import com.lagradost.cloudstream3.utils.*
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.jsoup.nodes.Document
 import java.math.BigInteger
+import java.net.URI
 import java.net.URLDecoder
 import java.net.URLEncoder
 import java.security.KeyFactory
@@ -219,45 +222,233 @@ class KuronimeProvider : MainAPI() {
             }
         }
 
-        // 2. Direct embeds (if provided)
+        // 2. LOKALAN (Blogger/GoogleVideo via encrypted endpoint)
+        val bloggerEndpoint = streamJson.path("blogger").str("endpoint")
+        val bloggerLabel = streamJson.path("blogger").str("label") ?: "LOKALAN"
+        val bloggerJson = runCatching {
+            if (!bloggerEndpoint.isNullOrBlank()) {
+                callEncryptedGetApi(bloggerEndpoint, "blogger", episodeUrl)
+            } else {
+                null
+            }
+        }.getOrNull() ?: runCatching {
+            callEncryptedApi(
+                endpoint = "$mainUrl/api/v1/episodes/$slug/blogger",
+                purpose = "blogger",
+                referer = episodeUrl,
+                session = session,
+                extraBody = emptyMap()
+            )
+        }.getOrNull()
+
+        bloggerJson?.path("sources")?.forEach { srcNode ->
+            val link = srcNode.str("link") ?: return@forEach
+            if (!link.startsWith("http")) return@forEach
+            val label = srcNode.str("label").orEmpty()
+            val itag = Regex("""[?&]itag=(\d+)""").find(link)?.groupValues?.get(1)?.toIntOrNull()
+            val quality = when {
+                label.contains("1080") || itag == 37 -> Qualities.P1080.value
+                label.contains("720") || label.equals("HD", ignoreCase = true) || itag == 22 -> Qualities.P720.value
+                label.contains("480") || itag == 59 -> Qualities.P480.value
+                label.contains("360") || label.equals("SD", ignoreCase = true) || itag == 18 -> Qualities.P360.value
+                else -> getQualityFromName(label)
+            }
+            callback.invoke(
+                newExtractorLink(
+                    source = bloggerLabel,
+                    name = if (label.isNotBlank()) "$bloggerLabel $label" else bloggerLabel,
+                    url = link,
+                    type = ExtractorLinkType.VIDEO
+                ) {
+                    this.referer = "https://www.blogger.com/"
+                    this.quality = quality
+                }
+            )
+            found = true
+        }
+
+        // 3. Direct embeds (if provided)
         streamJson.path("embeds").forEach { embed ->
             val embedUrl = embed.str("url")
             if (!embedUrl.isNullOrBlank() && embedUrl.startsWith("http")) {
-                loadExtractor(embedUrl, "$mainUrl/", subtitleCallback, callback)
-                found = true
+                if (loadExtractor(embedUrl, "$mainUrl/", subtitleCallback, callback)) {
+                    found = true
+                }
             }
         }
 
-        // 3. Mirror embeds (DoodStream, Mp4upload, FileLions, Pixeldrain, etc.)
-        val mirrorRequests = mutableListOf<Pair<String, String>>()
+        // 4. Mirror embeds (DoodStream, FileLions, Mp4upload, Pixeldrain, etc.)
+        val mirrorRequests = mutableListOf<Triple<String, String, String>>() // host, name, label
         streamJson.path("mirrors").forEach { hostNode ->
             val host = hostNode.str("host") ?: return@forEach
-            val firstLabel = hostNode.path("sources").firstOrNull()?.str("label")
-            if (!firstLabel.isNullOrBlank()) {
-                mirrorRequests.add(host to firstLabel)
+            val hostName = hostNode.str("name") ?: host
+            hostNode.path("sources").forEach { srcNode ->
+                val label = srcNode.str("label")
+                if (!label.isNullOrBlank()) {
+                    mirrorRequests.add(Triple(host, hostName, label))
+                }
             }
         }
 
-        mirrorRequests.amap { (host, label) ->
-            val mirrorRes = callEncryptedApi(
-                endpoint = "$mainUrl/api/v1/episodes/$slug/mirror",
-                purpose = "mirror",
-                referer = episodeUrl,
-                session = session,
-                extraBody = mapOf(
-                    "kind" to "embed",
-                    "host" to host,
-                    "label" to label
+        mirrorRequests.amap { (host, hostName, label) ->
+            runCatching {
+                val mirrorRes = callEncryptedApi(
+                    endpoint = "$mainUrl/api/v1/episodes/$slug/mirror",
+                    purpose = "mirror",
+                    referer = episodeUrl,
+                    session = session,
+                    extraBody = mapOf(
+                        "kind" to "embed",
+                        "host" to host,
+                        "label" to label
+                    )
                 )
-            )
-            val mirrorUrl = mirrorRes?.str("url")
-            if (!mirrorUrl.isNullOrBlank() && mirrorUrl.startsWith("http")) {
-                loadExtractor(mirrorUrl, "$mainUrl/", subtitleCallback, callback)
-                found = true
+                val mirrorUrl = mirrorRes?.str("url") ?: return@runCatching
+                if (!mirrorUrl.startsWith("http")) return@runCatching
+                val ok = extractMirrorUrl(host, hostName, label, mirrorUrl, subtitleCallback, callback)
+                if (ok) found = true
             }
         }
 
         return found
+    }
+
+    private suspend fun extractMirrorUrl(
+        host: String,
+        hostName: String,
+        qualityLabel: String,
+        mirrorUrl: String,
+        subtitleCallback: (SubtitleFile) -> Unit,
+        callback: (ExtractorLink) -> Unit
+    ): Boolean {
+        val lowerHost = host.lowercase()
+        val lowerUrl = mirrorUrl.lowercase()
+
+        // Pixeldrain direct file API (preserves quality label from Kuronime)
+        if (lowerHost == "pixeldrain" || lowerUrl.contains("pixeldrain.com/u/")) {
+            val id = mirrorUrl.substringAfter("/u/").substringBefore("?").substringBefore("/").trim()
+            if (id.isNotEmpty()) {
+                callback.invoke(
+                    newExtractorLink(
+                        source = "PixelDrain",
+                        name = "PixelDrain $qualityLabel".trim(),
+                        url = "https://pixeldrain.com/api/file/$id",
+                        type = ExtractorLinkType.VIDEO
+                    ) {
+                        this.referer = "https://pixeldrain.com/"
+                        this.quality = getQualityFromName(qualityLabel)
+                    }
+                )
+                return true
+            }
+        }
+
+        // Mp4upload direct <video src="..."> extraction (newer mp4upload player format)
+        if (lowerHost == "mp4upload" || lowerUrl.contains("mp4upload.com")) {
+            if (extractMp4Upload(mirrorUrl, qualityLabel, callback)) return true
+        }
+
+        // Try registered extractors (including Playmogo & Morencius + built-ins)
+        if (loadExtractor(mirrorUrl, "$mainUrl/", subtitleCallback, callback)) {
+            return true
+        }
+
+        // Dynamic fallback if DoodStream or FileLions rotates to a new alias domain
+        val origin = runCatching {
+            val u = URI(mirrorUrl)
+            "${u.scheme}://${u.host}"
+        }.getOrNull() ?: return false
+
+        if (lowerHost == "doodstream") {
+            val dood = object : DoodLaExtractor() {
+                override var name = hostName
+                override var mainUrl = origin
+            }
+            var emitted = false
+            dood.getUrl(mirrorUrl, "$mainUrl/", subtitleCallback) { link ->
+                callback.invoke(link)
+                emitted = true
+            }
+            return emitted
+        }
+
+        if (lowerHost == "filelions") {
+            val lions = object : VidHidePro() {
+                override var name = hostName
+                override var mainUrl = origin
+            }
+            var emitted = false
+            lions.getUrl(mirrorUrl, "$mainUrl/", subtitleCallback) { link ->
+                callback.invoke(link)
+                emitted = true
+            }
+            return emitted
+        }
+
+        return false
+    }
+
+    private suspend fun extractMp4Upload(
+        url: String,
+        qualityLabel: String,
+        callback: (ExtractorLink) -> Unit
+    ): Boolean {
+        val doc = runCatching {
+            app.get(
+                url,
+                headers = mapOf(
+                    "User-Agent" to USER_AGENT,
+                    "Referer" to "$mainUrl/"
+                )
+            ).document
+        }.getOrNull() ?: return false
+
+        val videoUrl = doc.selectFirst("video[src], video source[src]")?.attr("src")?.trim()
+            ?.takeIf { it.startsWith("http") }
+            ?: Regex("""src\s*:\s*["'](https?://[^"']+\.mp4[^"']*)["']""")
+                .find(doc.html())?.groupValues?.get(1)
+            ?: return false
+
+        callback.invoke(
+            newExtractorLink(
+                source = "Mp4upload",
+                name = "Mp4upload $qualityLabel".trim(),
+                url = videoUrl,
+                type = ExtractorLinkType.VIDEO
+            ) {
+                this.referer = "https://www.mp4upload.com/"
+                this.quality = getQualityFromName(qualityLabel)
+            }
+        )
+        return true
+    }
+
+    private suspend fun callEncryptedGetApi(
+        endpoint: String,
+        purpose: String,
+        referer: String
+    ): JsonNode? {
+        val keyGen = KeyPairGenerator.getInstance("EC").apply {
+            initialize(ECGenParameterSpec("secp256r1"))
+        }
+        val keyPair = keyGen.generateKeyPair()
+        val clientPub = keyPair.public as ECPublicKey
+        val clientPubRaw = encodeEcPublicKeyRaw(clientPub)
+        val clientPubB64 = b64UrlEncode(clientPubRaw)
+
+        val sep = if (endpoint.contains("?")) "&" else "?"
+        val url = "$endpoint${sep}k=$clientPubB64"
+
+        val res = app.get(
+            url,
+            headers = mapOf(
+                "User-Agent" to USER_AGENT,
+                "Accept" to "application/json",
+                "Referer" to referer
+            )
+        )
+        val node = runCatching { mapper.readTree(res.text) }.getOrNull() ?: return null
+        return decryptEnvelopeIfNeeded(node, keyPair.private, clientPub, clientPubRaw, purpose)
     }
 
     private data class CsrfSession(
@@ -345,7 +536,16 @@ class KuronimeProvider : MainAPI() {
             requestBody = bodyJson.toRequestBody("application/json".toMediaType())
         )
         val node = runCatching { mapper.readTree(res.text) }.getOrNull() ?: return null
+        return decryptEnvelopeIfNeeded(node, keyPair.private, clientPub, clientPubRaw, purpose)
+    }
 
+    private fun decryptEnvelopeIfNeeded(
+        node: JsonNode,
+        clientPriv: java.security.PrivateKey,
+        clientPub: ECPublicKey,
+        clientPubRaw: ByteArray,
+        purpose: String
+    ): JsonNode? {
         if (node.intOrNull("v") != 1) {
             return node
         }
@@ -358,7 +558,7 @@ class KuronimeProvider : MainAPI() {
         val serverPub = decodeEcPublicKeyRaw(serverPubRaw, clientPub)
 
         val agreement = KeyAgreement.getInstance("ECDH").apply {
-            init(keyPair.private)
+            init(clientPriv)
             doPhase(serverPub, true)
         }
         val sharedSecret = agreement.generateSecret()
