@@ -1,0 +1,90 @@
+name: Build Plugins
+
+concurrency:
+  group: "build"
+  cancel-in-progress: true
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths-ignore:
+      - '*.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          path: "src"
+
+      - name: Checkout or initialize builds branch
+        shell: bash
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/builds"
+          cd "$GITHUB_WORKSPACE/builds"
+          git init
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code --heads origin builds >/dev/null 2>&1; then
+            git fetch origin builds --depth=1
+            git checkout -B builds FETCH_HEAD
+          else
+            git checkout --orphan builds
+          fi
+
+      - name: Clean old builds
+        shell: bash
+        run: rm -f "$GITHUB_WORKSPACE/builds"/*.cs3
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build Plugins
+        shell: bash
+        run: |
+          cd "$GITHUB_WORKSPACE/src"
+          chmod +x gradlew
+          ./gradlew make makePluginsJson
+          find . -path "*/build/*.cs3" -exec cp {} "$GITHUB_WORKSPACE/builds/" \;
+          cp build/plugins.json "$GITHUB_WORKSPACE/builds/plugins.json"
+
+      - name: Generate repo.json
+        shell: bash
+        run: |
+          cat > "$GITHUB_WORKSPACE/builds/repo.json" <<EOF
+          {
+            "name": "Stream ID Repo",
+            "description": "Cloudstream Repository by Stream ID",
+            "manifestVersion": 1,
+            "pluginLists": [
+              "https://raw.githubusercontent.com/${{ github.repository }}/builds/plugins.json"
+            ]
+          }
+          EOF
+
+      - name: Push builds
+        shell: bash
+        run: |
+          cd "$GITHUB_WORKSPACE/builds"
+          git config --local user.email "actions@github.com"
+          git config --local user.name "GitHub Actions"
+          git add .
+          if git diff --cached --quiet; then
+            echo "No changes to push."
+            exit 0
+          fi
+          git commit -m "Build ${{ github.sha }}"
+          git push -f origin builds
