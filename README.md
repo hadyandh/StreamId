@@ -10,6 +10,11 @@ Repository ekstensi CloudStream 3 buatan sendiri untuk streaming konten berbahas
 | **Otakudesu** | `id` | Anime, AnimeMovie, OVA | `https://otakudesu.show` |
 | **Samehadaku** | `id` | Anime, AnimeMovie, OVA | `https://samehadaku.li` |
 | **Oploverz** | `id` | Anime, AnimeMovie, OVA | `https://oploverz.xin` |
+| **MyNimeku** | `id` | Anime, AnimeMovie, OVA | `https://www.mynimeku.com` |
+| **NontonAnimeID** | `id` | Anime, AnimeMovie, OVA | `https://s13.nontonanimeid.boats` |
+| **Anoboy** | `id` | Anime, AnimeMovie, OVA | `https://anoboy.or.at` |
+| **AniHex** | `id` | Anime, AnimeMovie, OVA | `https://anihex.com` |
+| **Animasu** | `id` | Anime, AnimeMovie, OVA | `https://v21.animasu.dog` |
 
 ---
 
@@ -25,7 +30,7 @@ Setelah repository ini di-push ke GitHub dan workflow GitHub Actions selesai ber
      ```text
      https://raw.githubusercontent.com/hadyandh/StreamId/builds/repo.json
      ```
-4. Tekan **Add / Download**, lalu instal ekstensi yang diinginkan (**Kuronime**, **Otakudesu**, **Samehadaku**, **Oploverz**).
+4. Tekan **Add / Download**, lalu instal ekstensi yang diinginkan (**Kuronime**, **Otakudesu**, **Samehadaku**, **Oploverz**, **MyNimeku**, **NontonAnimeID**, **Anoboy**, **AniHex**, **Animasu**).
 
 ---
 
