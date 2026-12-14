@@ -1,0 +1,8 @@
+{
+  "name": "Stream ID Repo",
+  "description": "Cloudstream Repository by Stream ID",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://raw.githubusercontent.com/hadyandh/StreamId/builds/plugins.json"
+  ]
+}
