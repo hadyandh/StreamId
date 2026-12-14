@@ -20,5 +20,71 @@
         "description": "Nonton Streaming Anime Subtitle Indonesia dari Kuronime",
         "url": "https://raw.githubusercontent.com/hadyandh/StreamId/builds/Kuronime.cs3",
         "name": "Kuronime"
+    },
+    {
+        "iconUrl": "https://backapi.oploverz.ac/uploads/settings/website/favicons/3161ce4d-ce90-4d07-b019-57bf64a9594e.png",
+        "fileHash": "sha256-7043c9e839218091a0a4f70f110de80e80bc205ba0b50307e0069b68b87410c9",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/hadyandh/StreamId",
+        "fileSize": 27021,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "StreamID"
+        ],
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "version": 1,
+        "internalName": "Oploverz",
+        "description": "Nonton Streaming Anime Subtitle Indonesia dari Oploverz",
+        "url": "https://raw.githubusercontent.com/hadyandh/StreamId/builds/Oploverz.cs3",
+        "name": "Oploverz"
+    },
+    {
+        "iconUrl": "https://otakudesu.show/wp-content/uploads/2017/06/Logo-1.png",
+        "fileHash": "sha256-88675095a91dc867f5b4e0a882617223e9f1261b854f7830d60007c349a5c48b",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/hadyandh/StreamId",
+        "fileSize": 27489,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "StreamID"
+        ],
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "version": 1,
+        "internalName": "Otakudesu",
+        "description": "Nonton Streaming Anime Subtitle Indonesia dari Otakudesu",
+        "url": "https://raw.githubusercontent.com/hadyandh/StreamId/builds/Otakudesu.cs3",
+        "name": "Otakudesu"
+    },
+    {
+        "iconUrl": "https://i1.wp.com/samehadaku.li/wp-content/uploads/2024/02/cropped-li-32x32.jpg",
+        "fileHash": "sha256-8260142e82b41856ea47a6c8be9c1b1a3115f7cf6a7dfd35ae9f0bdcfbf4b60d",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/hadyandh/StreamId",
+        "fileSize": 21956,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "StreamID"
+        ],
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "version": 1,
+        "internalName": "Samehadaku",
+        "description": "Nonton Streaming Anime Subtitle Indonesia dari Samehadaku",
+        "url": "https://raw.githubusercontent.com/hadyandh/StreamId/builds/Samehadaku.cs3",
+        "name": "Samehadaku"
     }
 ]
