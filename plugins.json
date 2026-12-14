@@ -1,5 +1,71 @@
 [
     {
+        "iconUrl": "https://anihex.com/assets/img/apple-touch-icon.png",
+        "fileHash": "sha256-79d5c5d824af1ce27a1a03881f9a89251f91fc51bff11e410f4c6de76ad8bf66",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/hadyandh/StreamId",
+        "fileSize": 17354,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "StreamID"
+        ],
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "version": 1,
+        "internalName": "AniHex",
+        "description": "Nonton Streaming Anime Legal Sub & Dub Indonesia dari AniHex",
+        "url": "https://raw.githubusercontent.com/hadyandh/StreamId/builds/AniHex.cs3",
+        "name": "AniHex"
+    },
+    {
+        "iconUrl": "https://1.bp.blogspot.com/-713bWoqV1B8/XcKqwjGjsZI/AAAAAAAAFiM/3nA8P_d50FcCWEnw6uhSeVEtPzKDH6_eQCLcBGAsYHQ/s1600/animasu.ico",
+        "fileHash": "sha256-8734a10ba51ef4f911bf32047c7d06122c243487b451ff74b2a9dde3c3def494",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/hadyandh/StreamId",
+        "fileSize": 22485,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "StreamID"
+        ],
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "version": 1,
+        "internalName": "Animasu",
+        "description": "Nonton Streaming Anime Subtitle Indonesia dari Animasu",
+        "url": "https://raw.githubusercontent.com/hadyandh/StreamId/builds/Animasu.cs3",
+        "name": "Animasu"
+    },
+    {
+        "iconUrl": "https://i2.wp.com/anoboy.or.at/wp-content/uploads/2026/11/cropped-ano-icon-192x192.png",
+        "fileHash": "sha256-0149cf9f11b959b9279ea0743540a599dcbd96b56cd62b46aac051e756337434",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/hadyandh/StreamId",
+        "fileSize": 21986,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "StreamID"
+        ],
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "version": 1,
+        "internalName": "Anoboy",
+        "description": "Nonton Streaming Anime Subtitle Indonesia dari Anoboy",
+        "url": "https://raw.githubusercontent.com/hadyandh/StreamId/builds/Anoboy.cs3",
+        "name": "Anoboy"
+    },
+    {
         "iconUrl": "https://images.kuroni.me/r/1/68/f1/68f17b1a3e1cf725b7faea192c2f859e4700c7ce10d0fd967b0b4a62b324d2c6.png",
         "fileHash": "sha256-9b951d6d22255c77be9089ff73664ac078fc548da3674bee46a45249b58812ba",
         "apiVersion": 1,
@@ -20,6 +86,50 @@
         "description": "Nonton Streaming Anime Subtitle Indonesia dari Kuronime",
         "url": "https://raw.githubusercontent.com/hadyandh/StreamId/builds/Kuronime.cs3",
         "name": "Kuronime"
+    },
+    {
+        "iconUrl": "https://www.mynimeku.com/wp-content/uploads/2024/07/icon-mynimeku.avif",
+        "fileHash": "sha256-72713b5480bc043966b2fc1a9c332b7d8f48aa7b0bb65b34a0044f6aa13c9696",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/hadyandh/StreamId",
+        "fileSize": 19573,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "StreamID"
+        ],
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "version": 1,
+        "internalName": "MyNimeku",
+        "description": "Nonton Streaming Anime Subtitle Indonesia dari MyNimeku",
+        "url": "https://raw.githubusercontent.com/hadyandh/StreamId/builds/MyNimeku.cs3",
+        "name": "MyNimeku"
+    },
+    {
+        "iconUrl": "https://s13.nontonanimeid.boats/wp-content/uploads/2019/09/favicon.png",
+        "fileHash": "sha256-eace9d376fded799f8bc7841d62fba2c025739255f59a73b64f625cf3a70cd5b",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/hadyandh/StreamId",
+        "fileSize": 30537,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "StreamID"
+        ],
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "version": 1,
+        "internalName": "NontonAnimeID",
+        "description": "Nonton Streaming Anime Subtitle Indonesia dari NontonAnimeID",
+        "url": "https://raw.githubusercontent.com/hadyandh/StreamId/builds/NontonAnimeID.cs3",
+        "name": "NontonAnimeID"
     },
     {
         "iconUrl": "https://backapi.oploverz.ac/uploads/settings/website/favicons/3161ce4d-ce90-4d07-b019-57bf64a9594e.png",
