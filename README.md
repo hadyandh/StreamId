@@ -36,7 +36,7 @@ Setelah repository ini di-push ke GitHub dan workflow GitHub Actions selesai ber
    ```bash
    git init -b main
    git add .
-   git commit -m "Initial StreamId repo with KuronimeProvider"
+   git commit -m "Initial StreamId repo with Kuronime"
    git remote add origin https://github.com/hadyandh/StreamId.git
    git push -u origin main
    ```
@@ -51,5 +51,5 @@ Setelah repository ini di-push ke GitHub dan workflow GitHub Actions selesai ber
 ```
 
 Hasil build akan tersedia di:
-- `KuronimeProvider\build\KuronimeProvider.cs3`
+- `Kuronime\build\Kuronime.cs3`
 - `build\plugins.json`
