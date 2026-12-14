@@ -1,10 +1,10 @@
 [
     {
         "iconUrl": "https://images.kuroni.me/r/1/68/f1/68f17b1a3e1cf725b7faea192c2f859e4700c7ce10d0fd967b0b4a62b324d2c6.png",
-        "fileHash": "sha256-08645443899f91d5ea05505ca96572f50193dff7fb7e46f9b1f0d2c338e1a2b6",
+        "fileHash": "sha256-9533ed1e38a75f82f497b06337692cb5afd119327483267c3eb2f07dc352e2f4",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/hadyandh/StreamId",
-        "fileSize": 28657,
+        "fileSize": 28663,
         "status": 1,
         "language": "id",
         "authors": [
@@ -16,9 +16,9 @@
             "OVA"
         ],
         "version": 1,
-        "internalName": "KuronimeProvider",
+        "internalName": "Kuronime",
         "description": "Nonton Streaming Anime Subtitle Indonesia dari Kuronime",
-        "url": "https://raw.githubusercontent.com/hadyandh/StreamId/builds/KuronimeProvider.cs3",
-        "name": "KuronimeProvider"
+        "url": "https://raw.githubusercontent.com/hadyandh/StreamId/builds/Kuronime.cs3",
+        "name": "Kuronime"
     }
 ]
