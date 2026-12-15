@@ -44,6 +44,28 @@
         "name": "Animasu"
     },
     {
+        "iconUrl": "https://anime-indo.lol/favicon.png",
+        "fileHash": "sha256-669dd96c36a4f5ae2dad7e4f53a7eb23bbf30f4136dde8a3ce4d0e105ad88227",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/hadyandh/StreamId",
+        "fileSize": 22277,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "StreamID"
+        ],
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "version": 1,
+        "internalName": "AnimeIndo",
+        "description": "Nonton Streaming Anime Subtitle Indonesia dari AnimeIndo",
+        "url": "https://raw.githubusercontent.com/hadyandh/StreamId/builds/AnimeIndo.cs3",
+        "name": "AnimeIndo"
+    },
+    {
         "iconUrl": "https://i2.wp.com/anoboy.or.at/wp-content/uploads/2026/11/cropped-ano-icon-192x192.png",
         "fileHash": "sha256-0149cf9f11b959b9279ea0743540a599dcbd96b56cd62b46aac051e756337434",
         "apiVersion": 1,
