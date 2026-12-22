@@ -23,10 +23,10 @@
     },
     {
         "iconUrl": "https://1.bp.blogspot.com/-713bWoqV1B8/XcKqwjGjsZI/AAAAAAAAFiM/3nA8P_d50FcCWEnw6uhSeVEtPzKDH6_eQCLcBGAsYHQ/s1600/animasu.ico",
-        "fileHash": "sha256-1c79ced991cba5fbbd2e8705a3d2a72867dd86671187e107593d719016737a9a",
+        "fileHash": "sha256-f15798b5b03a91e0385c49fc3509d2e3ea297b607a6c9fe9ee58833d6f993eac",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/hadyandh/StreamId",
-        "fileSize": 26099,
+        "fileSize": 26736,
         "status": 1,
         "language": "id",
         "authors": [
@@ -37,7 +37,7 @@
             "AnimeMovie",
             "OVA"
         ],
-        "version": 2,
+        "version": 3,
         "internalName": "Animasu",
         "description": "Nonton Streaming Anime Subtitle Indonesia dari Animasu",
         "url": "https://raw.githubusercontent.com/hadyandh/StreamId/builds/Animasu.cs3",
