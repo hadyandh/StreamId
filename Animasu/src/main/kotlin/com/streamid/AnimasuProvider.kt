@@ -210,27 +210,43 @@ class AnimasuProvider : MainAPI() {
 
         var found = false
         urls.entries.toList().amap { (targetUrl, qualityHint) ->
+            val hintQuality = parseQualityHint(qualityHint)
+            val hintedCallback: (ExtractorLink) -> Unit = { link ->
+                if (link.quality == Qualities.Unknown.value && hintQuality != Qualities.Unknown.value) {
+                    link.quality = hintQuality
+                }
+                callback.invoke(link)
+            }
             val ok = when {
                 targetUrl.contains("blogger.com/video.g", ignoreCase = true) -> {
                     extractBlogger(targetUrl, epUrl, callback) ||
-                        loadExtractor(targetUrl, epUrl, subtitleCallback, callback)
+                        loadExtractor(targetUrl, epUrl, subtitleCallback, hintedCallback)
                 }
                 targetUrl.contains("filedon.co", ignoreCase = true) -> {
                     extractFiledon(targetUrl, qualityHint, callback) ||
-                        loadExtractor(targetUrl, epUrl, subtitleCallback, callback)
+                        loadExtractor(targetUrl, epUrl, subtitleCallback, hintedCallback)
                 }
                 targetUrl.contains("pixeldrain.com/u/", ignoreCase = true) -> {
                     extractPixeldrain(targetUrl, qualityHint, callback) ||
-                        loadExtractor(targetUrl, epUrl, subtitleCallback, callback)
+                        loadExtractor(targetUrl, epUrl, subtitleCallback, hintedCallback)
                 }
                 else -> {
-                    loadExtractor(targetUrl, epUrl, subtitleCallback, callback)
+                    loadExtractor(targetUrl, epUrl, subtitleCallback, hintedCallback)
                 }
             }
             if (ok) found = true
         }
 
         return found
+    }
+
+    private fun parseQualityHint(qualityHint: String): Int {
+        val label = Regex("""\d{3,4}p""", RegexOption.IGNORE_CASE)
+            .findAll(qualityHint)
+            .lastOrNull()
+            ?.value
+            ?: return Qualities.Unknown.value
+        return getQualityFromName(label)
     }
 
     private fun normalizeMirrorUrl(rawUrl: String): String? {
