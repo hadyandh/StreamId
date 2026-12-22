@@ -23,10 +23,10 @@
     },
     {
         "iconUrl": "https://1.bp.blogspot.com/-713bWoqV1B8/XcKqwjGjsZI/AAAAAAAAFiM/3nA8P_d50FcCWEnw6uhSeVEtPzKDH6_eQCLcBGAsYHQ/s1600/animasu.ico",
-        "fileHash": "sha256-8734a10ba51ef4f911bf32047c7d06122c243487b451ff74b2a9dde3c3def494",
+        "fileHash": "sha256-1c79ced991cba5fbbd2e8705a3d2a72867dd86671187e107593d719016737a9a",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/hadyandh/StreamId",
-        "fileSize": 22485,
+        "fileSize": 26099,
         "status": 1,
         "language": "id",
         "authors": [
@@ -37,7 +37,7 @@
             "AnimeMovie",
             "OVA"
         ],
-        "version": 1,
+        "version": 2,
         "internalName": "Animasu",
         "description": "Nonton Streaming Anime Subtitle Indonesia dari Animasu",
         "url": "https://raw.githubusercontent.com/hadyandh/StreamId/builds/Animasu.cs3",
@@ -45,10 +45,10 @@
     },
     {
         "iconUrl": "https://anime-indo.lol/favicon.png",
-        "fileHash": "sha256-669dd96c36a4f5ae2dad7e4f53a7eb23bbf30f4136dde8a3ce4d0e105ad88227",
+        "fileHash": "sha256-ab7b79dc18408829a7ced0d10b9bea3786ee0f4bd8bc837c050b64ea0d5fd1b6",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/hadyandh/StreamId",
-        "fileSize": 22277,
+        "fileSize": 22939,
         "status": 1,
         "language": "id",
         "authors": [
@@ -59,7 +59,7 @@
             "AnimeMovie",
             "OVA"
         ],
-        "version": 1,
+        "version": 2,
         "internalName": "AnimeIndo",
         "description": "Nonton Streaming Anime Subtitle Indonesia dari AnimeIndo",
         "url": "https://raw.githubusercontent.com/hadyandh/StreamId/builds/AnimeIndo.cs3",
@@ -67,10 +67,10 @@
     },
     {
         "iconUrl": "https://i2.wp.com/anoboy.or.at/wp-content/uploads/2026/11/cropped-ano-icon-192x192.png",
-        "fileHash": "sha256-0149cf9f11b959b9279ea0743540a599dcbd96b56cd62b46aac051e756337434",
+        "fileHash": "sha256-da1841b769dbcb5eb8ccc2b40d34c1132452e1224b92fa35a5ec4dacb142c2b1",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/hadyandh/StreamId",
-        "fileSize": 21986,
+        "fileSize": 22531,
         "status": 1,
         "language": "id",
         "authors": [
@@ -81,7 +81,7 @@
             "AnimeMovie",
             "OVA"
         ],
-        "version": 1,
+        "version": 2,
         "internalName": "Anoboy",
         "description": "Nonton Streaming Anime Subtitle Indonesia dari Anoboy",
         "url": "https://raw.githubusercontent.com/hadyandh/StreamId/builds/Anoboy.cs3",
@@ -155,10 +155,10 @@
     },
     {
         "iconUrl": "https://backapi.oploverz.ac/uploads/settings/website/favicons/3161ce4d-ce90-4d07-b019-57bf64a9594e.png",
-        "fileHash": "sha256-7043c9e839218091a0a4f70f110de80e80bc205ba0b50307e0069b68b87410c9",
+        "fileHash": "sha256-035d0ea035a4d53a59a11804648bfaee467369dc7ccaa1320e48779922204b6e",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/hadyandh/StreamId",
-        "fileSize": 27021,
+        "fileSize": 27519,
         "status": 1,
         "language": "id",
         "authors": [
@@ -169,7 +169,7 @@
             "AnimeMovie",
             "OVA"
         ],
-        "version": 1,
+        "version": 2,
         "internalName": "Oploverz",
         "description": "Nonton Streaming Anime Subtitle Indonesia dari Oploverz",
         "url": "https://raw.githubusercontent.com/hadyandh/StreamId/builds/Oploverz.cs3",
@@ -177,10 +177,10 @@
     },
     {
         "iconUrl": "https://otakudesu.show/wp-content/uploads/2017/06/Logo-1.png",
-        "fileHash": "sha256-88675095a91dc867f5b4e0a882617223e9f1261b854f7830d60007c349a5c48b",
+        "fileHash": "sha256-62b34863562051c2cc05eb5d4360091f9491bce95b75c1b2e9318b8df0ff9dd7",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/hadyandh/StreamId",
-        "fileSize": 27489,
+        "fileSize": 28007,
         "status": 1,
         "language": "id",
         "authors": [
@@ -191,7 +191,7 @@
             "AnimeMovie",
             "OVA"
         ],
-        "version": 1,
+        "version": 2,
         "internalName": "Otakudesu",
         "description": "Nonton Streaming Anime Subtitle Indonesia dari Otakudesu",
         "url": "https://raw.githubusercontent.com/hadyandh/StreamId/builds/Otakudesu.cs3",
@@ -199,10 +199,10 @@
     },
     {
         "iconUrl": "https://i1.wp.com/samehadaku.li/wp-content/uploads/2024/02/cropped-li-32x32.jpg",
-        "fileHash": "sha256-8260142e82b41856ea47a6c8be9c1b1a3115f7cf6a7dfd35ae9f0bdcfbf4b60d",
+        "fileHash": "sha256-0410a6d6289b492dd39c7b3827e2a111b746478a2fb41d7ac3abce2dce0b6dba",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/hadyandh/StreamId",
-        "fileSize": 21956,
+        "fileSize": 22511,
         "status": 1,
         "language": "id",
         "authors": [
@@ -213,7 +213,7 @@
             "AnimeMovie",
             "OVA"
         ],
-        "version": 1,
+        "version": 2,
         "internalName": "Samehadaku",
         "description": "Nonton Streaming Anime Subtitle Indonesia dari Samehadaku",
         "url": "https://raw.githubusercontent.com/hadyandh/StreamId/builds/Samehadaku.cs3",
