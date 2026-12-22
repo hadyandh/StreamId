@@ -1,4 +1,4 @@
-version = 1
+version = 2
 
 cloudstream {
     description = "Nonton Streaming Anime Subtitle Indonesia dari Anoboy"

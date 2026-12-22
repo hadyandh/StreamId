@@ -278,15 +278,20 @@ class OploverzProvider : MainAPI() {
         }.getOrNull() ?: return false
 
         val unescaped = Parser.unescapeEntities(html, false)
+            .replace(Regex("""\\+u003d""", RegexOption.IGNORE_CASE), "=")
+            .replace(Regex("""\\+u0026""", RegexOption.IGNORE_CASE), "&")
+            .replace("\\/", "/")
+        val itagRegex = Regex("""[?&]itag=(\d+)""")
         val videoUrls = Regex("""https://[^"'\s\\<>]*googlevideo\.com/videoplayback[^"'\s\\<>]*""")
             .findAll(unescaped)
-            .map { it.value.replace("\\u003d", "=").replace("\\u0026", "&") }
-            .distinct()
+            .map { it.value }
+            .filter { itagRegex.containsMatchIn(it) && !it.contains("sabr=1") }
+            .distinctBy { itagRegex.find(it)?.groupValues?.get(1) ?: it }
             .toList()
 
         if (videoUrls.isEmpty()) return false
         videoUrls.forEach { videoUrl ->
-            val itag = Regex("""[?&]itag=(\d+)""").find(videoUrl)?.groupValues?.get(1)?.toIntOrNull()
+            val itag = itagRegex.find(videoUrl)?.groupValues?.get(1)?.toIntOrNull()
             val quality = when (itag) {
                 37 -> Qualities.P1080.value
                 22 -> Qualities.P720.value

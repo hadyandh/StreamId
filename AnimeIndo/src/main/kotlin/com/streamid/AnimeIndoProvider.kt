@@ -200,12 +200,15 @@ class AnimeIndoProvider : MainAPI() {
         }.getOrNull() ?: return false
 
         val unescaped = Parser.unescapeEntities(html, false)
+            .replace(Regex("""\\+u003d""", RegexOption.IGNORE_CASE), "=")
+            .replace(Regex("""\\+u0026""", RegexOption.IGNORE_CASE), "&")
+            .replace("\\/", "/")
         var found = false
 
         // 1. Direct HLS (.m3u8) streams (e.g. cepat2.php, hls.php -> hls.xtwap.top)
         val m3u8Urls = Regex("""https?://[^"'\s\\<>]+\.m3u8[^"'\s\\<>]*""")
             .findAll(unescaped)
-            .map { it.value.replace("\\/", "/") }
+            .map { it.value }
             .distinct()
             .toList()
 
@@ -251,9 +254,13 @@ class AnimeIndoProvider : MainAPI() {
             .findAll(unescaped)
             .forEach { directVideos.add(it.groupValues[1]) }
 
+        val itagRegex = Regex("""[?&]itag=(\d+)""")
         Regex("""https?://[^"'\s\\<>]*googlevideo\.com/videoplayback[^"'\s\\<>]*""")
             .findAll(unescaped)
-            .forEach { directVideos.add(it.value.replace("\\u003d", "=").replace("\\u0026", "&")) }
+            .map { it.value }
+            .filter { itagRegex.containsMatchIn(it) && !it.contains("sabr=1") }
+            .distinctBy { itagRegex.find(it)?.groupValues?.get(1) ?: it }
+            .forEach { directVideos.add(it) }
 
         for (videoUrl in directVideos) {
             val itag = Regex("""[?&]itag=(\d+)""").find(videoUrl)?.groupValues?.get(1)?.toIntOrNull()

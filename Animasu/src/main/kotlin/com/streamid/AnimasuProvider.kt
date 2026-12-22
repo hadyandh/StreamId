@@ -1,6 +1,7 @@
 package com.streamid
 
 import android.util.Base64
+import com.fasterxml.jackson.databind.ObjectMapper
 import com.lagradost.cloudstream3.*
 import com.lagradost.cloudstream3.utils.*
 import org.jsoup.Jsoup
@@ -21,6 +22,7 @@ class AnimasuProvider : MainAPI() {
     )
 
     companion object {
+        private val mapper = ObjectMapper()
         private const val USER_AGENT =
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
     }
@@ -105,8 +107,13 @@ class AnimasuProvider : MainAPI() {
         val typeStr = infoMap["tipe"] ?: infoMap["type"] ?: infoMap["jenis"]
         val statusStr = infoMap["status"]
 
-        val episodes = doc.select("ul#daftarepisode li a[href]").mapNotNull { a ->
+        val seenEpUrls = hashSetOf<String>()
+        val episodes = doc.select("ul#daftarepisode li").mapNotNull { li ->
+            val a = li.selectFirst("span.lchx a[href]")
+                ?: li.selectFirst("a[href]")
+                ?: return@mapNotNull null
             val epHref = fixUrl(a.attr("href"))
+            if (!seenEpUrls.add(epHref)) return@mapNotNull null
             val epTitle = a.text().trim()
             val epNum = Regex("""Episode\s*(\d+)|\b(\d+)\b""", RegexOption.IGNORE_CASE)
                 .find(epTitle)
@@ -166,44 +173,54 @@ class AnimasuProvider : MainAPI() {
         val epUrl = fixUrl(data)
         val doc = app.get(epUrl, headers = mapOf("User-Agent" to USER_AGENT)).document
 
-        val urls = linkedSetOf<String>()
+        val urls = linkedMapOf<String, String>()
 
         doc.select("div.player-embed iframe, div#pembed iframe, div#embed_holder iframe").forEach { iframe ->
-            val src = iframe.attr("data-lazy-src").ifBlank { iframe.attr("src") }.trim()
-            if (src.startsWith("http") && !isIgnoredIframe(src)) {
-                urls.add(src)
+            val rawSrc = iframe.attr("data-lazy-src").ifBlank { iframe.attr("src") }.trim()
+            val src = normalizeMirrorUrl(rawSrc)
+            if (src != null && !isIgnoredIframe(src)) {
+                urls.putIfAbsent(src, "")
             }
         }
 
         doc.select("select.mirror option[value]").forEach { opt ->
             val raw = opt.attr("value").trim()
+            val qualityHint = opt.text().trim()
             if (raw.isNotEmpty()) {
                 runCatching {
                     val decoded = String(Base64.decode(raw, Base64.DEFAULT), Charsets.UTF_8)
-                    val src = Jsoup.parse(decoded).selectFirst("iframe")?.attr("src")?.trim()
-                    if (!src.isNullOrBlank() && src.startsWith("http") && !isIgnoredIframe(src)) {
-                        urls.add(src)
+                    val rawSrc = Jsoup.parse(decoded).selectFirst("iframe")?.attr("src")?.trim().orEmpty()
+                    val src = normalizeMirrorUrl(rawSrc)
+                    if (src != null && !isIgnoredIframe(src)) {
+                        val existing = urls[src]
+                        if (existing.isNullOrBlank()) {
+                            urls[src] = qualityHint
+                        }
                     }
                 }
             }
         }
 
         doc.select("div.mctnx a[href], div.soraddlx a[href]").forEach { a ->
-            val href = a.attr("href").trim()
-            if (href.startsWith("http") && isSupportedMirror(href)) {
-                urls.add(href)
+            val href = normalizeMirrorUrl(a.attr("href").trim())
+            if (href != null && isSupportedMirror(href)) {
+                urls.putIfAbsent(href, "")
             }
         }
 
         var found = false
-        urls.toList().amap { targetUrl ->
+        urls.entries.toList().amap { (targetUrl, qualityHint) ->
             val ok = when {
                 targetUrl.contains("blogger.com/video.g", ignoreCase = true) -> {
                     extractBlogger(targetUrl, epUrl, callback) ||
                         loadExtractor(targetUrl, epUrl, subtitleCallback, callback)
                 }
+                targetUrl.contains("filedon.co", ignoreCase = true) -> {
+                    extractFiledon(targetUrl, qualityHint, callback) ||
+                        loadExtractor(targetUrl, epUrl, subtitleCallback, callback)
+                }
                 targetUrl.contains("pixeldrain.com/u/", ignoreCase = true) -> {
-                    extractPixeldrain(targetUrl, callback) ||
+                    extractPixeldrain(targetUrl, qualityHint, callback) ||
                         loadExtractor(targetUrl, epUrl, subtitleCallback, callback)
                 }
                 else -> {
@@ -214,6 +231,23 @@ class AnimasuProvider : MainAPI() {
         }
 
         return found
+    }
+
+    private fun normalizeMirrorUrl(rawUrl: String): String? {
+        val trimmed = rawUrl.trim()
+        if (trimmed.isEmpty()) return null
+        val absolute = when {
+            trimmed.startsWith("//") -> "https:$trimmed"
+            trimmed.startsWith("http://") || trimmed.startsWith("https://") -> trimmed
+            else -> return null
+        }
+        return absolute
+            .replace("vidhidepro.com", "morencius.com", ignoreCase = true)
+            .replace("short.ink", "abyssplayer.com", ignoreCase = true)
+            .replace("short.icu", "abyssplayer.com", ignoreCase = true)
+            .replace("uservideo.nanime.in", "uservideo.xyz", ignoreCase = true)
+            .replace("uservideo.in", "uservideo.xyz", ignoreCase = true)
+            .replace("nanime.yt", "nanime.in", ignoreCase = true)
     }
 
     private fun isIgnoredIframe(url: String): Boolean {
@@ -233,6 +267,37 @@ class AnimasuProvider : MainAPI() {
             lower.contains("filedon.co")
     }
 
+    private suspend fun extractFiledon(
+        rawUrl: String,
+        qualityHint: String,
+        callback: (ExtractorLink) -> Unit
+    ): Boolean {
+        val embedUrl = rawUrl.replace("/view/", "/embed/")
+        val doc = runCatching {
+            app.get(embedUrl, headers = mapOf("User-Agent" to USER_AGENT)).document
+        }.getOrNull() ?: return false
+
+        val dataPage = doc.selectFirst("[data-page]")?.attr("data-page") ?: return false
+        val root = runCatching { mapper.readTree(dataPage) }.getOrNull() ?: return false
+        val directUrl = root.path("props").path("url").asText().takeIf { it.startsWith("http") }
+            ?: return false
+
+        val qVal = getQualityFromName(qualityHint)
+        val cleanHint = Regex("""\d{3,4}p""", RegexOption.IGNORE_CASE).find(qualityHint)?.value.orEmpty()
+        callback.invoke(
+            newExtractorLink(
+                source = "Filedon",
+                name = if (cleanHint.isNotBlank()) "Filedon $cleanHint" else "Filedon",
+                url = directUrl,
+                type = ExtractorLinkType.VIDEO
+            ) {
+                this.referer = "https://filedon.co/"
+                this.quality = qVal
+            }
+        )
+        return true
+    }
+
     private suspend fun extractBlogger(
         url: String,
         referer: String,
@@ -243,15 +308,20 @@ class AnimasuProvider : MainAPI() {
         }.getOrNull() ?: return false
 
         val unescaped = Parser.unescapeEntities(html, false)
+            .replace(Regex("""\\+u003d""", RegexOption.IGNORE_CASE), "=")
+            .replace(Regex("""\\+u0026""", RegexOption.IGNORE_CASE), "&")
+            .replace("\\/", "/")
+        val itagRegex = Regex("""[?&]itag=(\d+)""")
         val videoUrls = Regex("""https://[^"'\s\\<>]*googlevideo\.com/videoplayback[^"'\s\\<>]*""")
             .findAll(unescaped)
-            .map { it.value.replace("\\u003d", "=").replace("\\u0026", "&") }
-            .distinct()
+            .map { it.value }
+            .filter { itagRegex.containsMatchIn(it) && !it.contains("sabr=1") }
+            .distinctBy { itagRegex.find(it)?.groupValues?.get(1) ?: it }
             .toList()
 
         if (videoUrls.isEmpty()) return false
         videoUrls.forEach { videoUrl ->
-            val itag = Regex("""[?&]itag=(\d+)""").find(videoUrl)?.groupValues?.get(1)?.toIntOrNull()
+            val itag = itagRegex.find(videoUrl)?.groupValues?.get(1)?.toIntOrNull()
             val quality = when (itag) {
                 37 -> Qualities.P1080.value
                 22 -> Qualities.P720.value
@@ -276,10 +346,12 @@ class AnimasuProvider : MainAPI() {
 
     private suspend fun extractPixeldrain(
         url: String,
+        qualityHint: String,
         callback: (ExtractorLink) -> Unit
     ): Boolean {
         val id = url.substringAfter("/u/").substringBefore("?").substringBefore("/").trim()
         if (id.isEmpty()) return false
+        val qVal = getQualityFromName(qualityHint)
         callback.invoke(
             newExtractorLink(
                 source = "PixelDrain",
@@ -288,7 +360,7 @@ class AnimasuProvider : MainAPI() {
                 type = ExtractorLinkType.VIDEO
             ) {
                 this.referer = "https://pixeldrain.com/"
-                this.quality = Qualities.Unknown.value
+                this.quality = qVal
             }
         )
         return true
