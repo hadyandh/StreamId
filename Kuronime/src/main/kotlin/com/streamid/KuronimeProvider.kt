@@ -65,7 +65,7 @@ class KuronimeProvider : MainAPI() {
             else -> "$mainUrl${request.data}?page=$page"
         }
 
-        val doc = app.get(url, headers = mapOf("User-Agent" to USER_AGENT)).document
+        val doc = app.get(url, headers = mapOf(userAgentHeader())).document
         val props = extractInertiaProps(doc)
 
         val (itemsNode, hasNext) = if (request.data.isEmpty() && page == 1) {
@@ -89,7 +89,7 @@ class KuronimeProvider : MainAPI() {
         val encoded = URLEncoder.encode(query, "UTF-8")
         val doc = app.get(
             "$mainUrl/anime?q=$encoded",
-            headers = mapOf("User-Agent" to USER_AGENT)
+            headers = mapOf(userAgentHeader())
         ).document
         val props = extractInertiaProps(doc)
         return props.path("anime").mapNotNull { it.toSearchResponse() }
@@ -97,7 +97,7 @@ class KuronimeProvider : MainAPI() {
 
     override suspend fun load(url: String): LoadResponse {
         val fixedUrl = fixUrl(url)
-        val doc = app.get(fixedUrl, headers = mapOf("User-Agent" to USER_AGENT)).document
+        val doc = app.get(fixedUrl, headers = mapOf(userAgentHeader())).document
         val props = extractInertiaProps(doc)
 
         val animeNode = props.path("anime")
@@ -199,7 +199,7 @@ class KuronimeProvider : MainAPI() {
                 name,
                 primaryUrl,
                 "$mainUrl/",
-                headers = mapOf("User-Agent" to USER_AGENT, "Referer" to "$mainUrl/")
+                headers = mapOf(userAgentHeader(), "Referer" to "$mainUrl/")
             )
             if (m3u8Links.isNotEmpty()) {
                 m3u8Links.forEach {
@@ -253,14 +253,21 @@ class KuronimeProvider : MainAPI() {
                 label.contains("360") || label.equals("SD", ignoreCase = true) || itag == 18 -> Qualities.P360.value
                 else -> getQualityFromName(label)
             }
+            val displayName = when {
+                label.isBlank() -> bloggerLabel
+                quality != Qualities.Unknown.value &&
+                    label.equals(Qualities.getStringByInt(quality), ignoreCase = true) -> bloggerLabel
+                else -> "$bloggerLabel $label"
+            }
             callback.invoke(
                 newExtractorLink(
                     source = bloggerLabel,
-                    name = if (label.isNotBlank()) "$bloggerLabel $label" else bloggerLabel,
+                    name = displayName,
                     url = link,
                     type = ExtractorLinkType.VIDEO
                 ) {
                     this.referer = "https://www.blogger.com/"
+                    this.headers = mapOf(userAgentHeader())
                     this.quality = quality
                 }
             )
@@ -328,15 +335,21 @@ class KuronimeProvider : MainAPI() {
         if (lowerHost == "pixeldrain" || lowerUrl.contains("pixeldrain.com/u/")) {
             val id = mirrorUrl.substringAfter("/u/").substringBefore("?").substringBefore("/").trim()
             if (id.isNotEmpty()) {
+                val quality = getQualityFromName(qualityLabel)
+                val linkName = if (quality == Qualities.Unknown.value && qualityLabel.isNotBlank()) {
+                    "PixelDrain $qualityLabel"
+                } else {
+                    "PixelDrain"
+                }
                 callback.invoke(
                     newExtractorLink(
                         source = "PixelDrain",
-                        name = "PixelDrain $qualityLabel".trim(),
+                        name = linkName,
                         url = "https://pixeldrain.com/api/file/$id",
                         type = ExtractorLinkType.VIDEO
                     ) {
                         this.referer = "https://pixeldrain.com/"
-                        this.quality = getQualityFromName(qualityLabel)
+                        this.quality = quality
                     }
                 )
                 return true
@@ -397,7 +410,7 @@ class KuronimeProvider : MainAPI() {
             app.get(
                 url,
                 headers = mapOf(
-                    "User-Agent" to USER_AGENT,
+                    userAgentHeader(),
                     "Referer" to "$mainUrl/"
                 )
             ).document
@@ -409,15 +422,21 @@ class KuronimeProvider : MainAPI() {
                 .find(doc.html())?.groupValues?.get(1)
             ?: return false
 
+        val quality = getQualityFromName(qualityLabel)
+        val linkName = if (quality == Qualities.Unknown.value && qualityLabel.isNotBlank()) {
+            "Mp4upload $qualityLabel"
+        } else {
+            "Mp4upload"
+        }
         callback.invoke(
             newExtractorLink(
                 source = "Mp4upload",
-                name = "Mp4upload $qualityLabel".trim(),
+                name = linkName,
                 url = videoUrl,
                 type = ExtractorLinkType.VIDEO
             ) {
                 this.referer = "https://www.mp4upload.com/"
-                this.quality = getQualityFromName(qualityLabel)
+                this.quality = quality
             }
         )
         return true
@@ -442,7 +461,7 @@ class KuronimeProvider : MainAPI() {
         val res = app.get(
             url,
             headers = mapOf(
-                "User-Agent" to USER_AGENT,
+                userAgentHeader(),
                 "Accept" to "application/json",
                 "Referer" to referer
             )
@@ -460,7 +479,7 @@ class KuronimeProvider : MainAPI() {
         val res = app.get(
             "$mainUrl/api/v1/csrf-token",
             headers = mapOf(
-                "User-Agent" to USER_AGENT,
+                userAgentHeader(),
                 "Accept" to "application/json",
                 "Referer" to referer
             )
@@ -520,7 +539,7 @@ class KuronimeProvider : MainAPI() {
         val bodyJson = mapper.writeValueAsString(payload)
 
         val headers = mapOf(
-            "User-Agent" to USER_AGENT,
+            userAgentHeader(),
             "Accept" to "application/json",
             "Content-Type" to "application/json",
             "X-Requested-With" to "XMLHttpRequest",
@@ -644,6 +663,13 @@ class KuronimeProvider : MainAPI() {
 
     private fun b64UrlDecode(text: String): ByteArray =
         Base64.decode(text, Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING)
+
+    private fun userAgentHeader(): Pair<String, String> {
+        val key = app.defaultHeaders.keys.firstOrNull {
+            it.equals("user-agent", ignoreCase = true)
+        } ?: "user-agent"
+        return key to USER_AGENT
+    }
 
     private fun extractInertiaProps(doc: Document): JsonNode {
         val scriptData = doc.select("script[type=application/json], script[data-page], script")
