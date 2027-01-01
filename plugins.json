@@ -88,6 +88,28 @@
         "name": "Anoboy"
     },
     {
+        "iconUrl": "https://drakorindo.site/wp-content/uploads/2025/08/cropped-icons-192x192.png",
+        "fileHash": "sha256-b3c1cf4a4102c3a56fc9cb33943c4d655afd3fe44579a1441b39b7a7d0fa4208",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/hadyandh/StreamId",
+        "fileSize": 26279,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "StreamID"
+        ],
+        "tvTypes": [
+            "AsianDrama",
+            "TvSeries",
+            "Movie"
+        ],
+        "version": 1,
+        "internalName": "Drakorindo",
+        "description": "Nonton Streaming Drama Korea, Drama China, Drama Jepang, Variety Show, dan Film Subtitle Indonesia dari Drakorindo",
+        "url": "https://raw.githubusercontent.com/hadyandh/StreamId/builds/Drakorindo.cs3",
+        "name": "Drakorindo"
+    },
+    {
         "iconUrl": "https://images.kuroni.me/r/1/68/f1/68f17b1a3e1cf725b7faea192c2f859e4700c7ce10d0fd967b0b4a62b324d2c6.png",
         "fileHash": "sha256-81bf86b5e00ae750bede39cfc1b345d223574b0b1aac1d478a76af3f4c2d9ac7",
         "apiVersion": 1,
@@ -176,6 +198,29 @@
         "name": "Oploverz"
     },
     {
+        "iconUrl": "https://i2.wp.com/oppadrama.io/wp-content/uploads/2026/09/Icon.webp",
+        "fileHash": "sha256-d726e127a0bd2e8a5f6392f450d234adadd2e9a05025cc5a97bd5459a7abf953",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/hadyandh/StreamId",
+        "fileSize": 37594,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "StreamID"
+        ],
+        "tvTypes": [
+            "AsianDrama",
+            "TvSeries",
+            "Movie",
+            "Anime"
+        ],
+        "version": 1,
+        "internalName": "OppaDrama",
+        "description": "Nonton Streaming Drama, Film, Variety Show, dan Anime Subtitle Indonesia dari OppaDrama",
+        "url": "https://raw.githubusercontent.com/hadyandh/StreamId/builds/OppaDrama.cs3",
+        "name": "OppaDrama"
+    },
+    {
         "iconUrl": "https://otakudesu.show/wp-content/uploads/2017/06/Logo-1.png",
         "fileHash": "sha256-62b34863562051c2cc05eb5d4360091f9491bce95b75c1b2e9318b8df0ff9dd7",
         "apiVersion": 1,
@@ -196,6 +241,30 @@
         "description": "Nonton Streaming Anime Subtitle Indonesia dari Otakudesu",
         "url": "https://raw.githubusercontent.com/hadyandh/StreamId/builds/Otakudesu.cs3",
         "name": "Otakudesu"
+    },
+    {
+        "iconUrl": "https://i0.wp.com/pyosub.site/wp-content/uploads/2025/03/cropped-1-removebg-preview-192x192.png",
+        "fileHash": "sha256-a0caaf6c9c50ecef14d088313fcd85dfb4fe1ac591ac58ff5b4eb85979078a1a",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/hadyandh/StreamId",
+        "fileSize": 26519,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "StreamID"
+        ],
+        "tvTypes": [
+            "AsianDrama",
+            "Anime",
+            "AnimeMovie",
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 1,
+        "internalName": "Pyosub",
+        "description": "Nonton dan Download Drama Jepang, Anime, dan Film Subtitle Indonesia dari Pyosub",
+        "url": "https://raw.githubusercontent.com/hadyandh/StreamId/builds/Pyosub.cs3",
+        "name": "Pyosub"
     },
     {
         "iconUrl": "https://i1.wp.com/samehadaku.li/wp-content/uploads/2024/02/cropped-li-32x32.jpg",
