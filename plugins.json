@@ -23,7 +23,7 @@
     },
     {
         "iconUrl": "https://1.bp.blogspot.com/-713bWoqV1B8/XcKqwjGjsZI/AAAAAAAAFiM/3nA8P_d50FcCWEnw6uhSeVEtPzKDH6_eQCLcBGAsYHQ/s1600/animasu.ico",
-        "fileHash": "sha256-f15798b5b03a91e0385c49fc3509d2e3ea297b607a6c9fe9ee58833d6f993eac",
+        "fileHash": "sha256-72c7a65715ecc811428135b9e3e30cb6986ad0a311392b45073ab6ee24929814",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/hadyandh/StreamId",
         "fileSize": 26736,
@@ -37,7 +37,7 @@
             "AnimeMovie",
             "OVA"
         ],
-        "version": 3,
+        "version": 4,
         "internalName": "Animasu",
         "description": "Nonton Streaming Anime Subtitle Indonesia dari Animasu",
         "url": "https://raw.githubusercontent.com/hadyandh/StreamId/builds/Animasu.cs3",
@@ -89,10 +89,10 @@
     },
     {
         "iconUrl": "https://drakorindo.site/wp-content/uploads/2025/08/cropped-icons-192x192.png",
-        "fileHash": "sha256-b3c1cf4a4102c3a56fc9cb33943c4d655afd3fe44579a1441b39b7a7d0fa4208",
+        "fileHash": "sha256-e09a7d2560396baaacf6a9cb2d51c673016e966925832a95cf77321123f65547",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/hadyandh/StreamId",
-        "fileSize": 26279,
+        "fileSize": 27749,
         "status": 1,
         "language": "id",
         "authors": [
@@ -103,7 +103,7 @@
             "TvSeries",
             "Movie"
         ],
-        "version": 1,
+        "version": 2,
         "internalName": "Drakorindo",
         "description": "Nonton Streaming Drama Korea, Drama China, Drama Jepang, Variety Show, dan Film Subtitle Indonesia dari Drakorindo",
         "url": "https://raw.githubusercontent.com/hadyandh/StreamId/builds/Drakorindo.cs3",
@@ -221,11 +221,11 @@
         "name": "OppaDrama"
     },
     {
-        "iconUrl": "https://otakudesu.show/wp-content/uploads/2017/06/Logo-1.png",
-        "fileHash": "sha256-62b34863562051c2cc05eb5d4360091f9491bce95b75c1b2e9318b8df0ff9dd7",
+        "iconUrl": "https://otakudesu.host/wp-content/uploads/2017/06/Logo-1.png",
+        "fileHash": "sha256-43ee59e73d3c5246a0eb142fcc9e2f07885fdc1f5581752af4c56f4794cd1fa0",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/hadyandh/StreamId",
-        "fileSize": 28007,
+        "fileSize": 30290,
         "status": 1,
         "language": "id",
         "authors": [
@@ -236,7 +236,7 @@
             "AnimeMovie",
             "OVA"
         ],
-        "version": 2,
+        "version": 4,
         "internalName": "Otakudesu",
         "description": "Nonton Streaming Anime Subtitle Indonesia dari Otakudesu",
         "url": "https://raw.githubusercontent.com/hadyandh/StreamId/builds/Otakudesu.cs3",
@@ -244,10 +244,10 @@
     },
     {
         "iconUrl": "https://i0.wp.com/pyosub.site/wp-content/uploads/2025/03/cropped-1-removebg-preview-192x192.png",
-        "fileHash": "sha256-a0caaf6c9c50ecef14d088313fcd85dfb4fe1ac591ac58ff5b4eb85979078a1a",
+        "fileHash": "sha256-f8396923b145de88644ad76be2433821d1eb982110028828bd199998894928d3",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/hadyandh/StreamId",
-        "fileSize": 26519,
+        "fileSize": 26557,
         "status": 1,
         "language": "id",
         "authors": [
@@ -260,7 +260,7 @@
             "Movie",
             "TvSeries"
         ],
-        "version": 1,
+        "version": 2,
         "internalName": "Pyosub",
         "description": "Nonton dan Download Drama Jepang, Anime, dan Film Subtitle Indonesia dari Pyosub",
         "url": "https://raw.githubusercontent.com/hadyandh/StreamId/builds/Pyosub.cs3",
