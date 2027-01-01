@@ -11,6 +11,9 @@ on:
       - master
     paths-ignore:
       - '*.md'
+      - 'LICENSE'
+      - '.github/ISSUE_TEMPLATE/**'
+      - 'assets/**'
   workflow_dispatch:
 
 permissions:
@@ -74,9 +77,10 @@ jobs:
         run: |
           cat > "$GITHUB_WORKSPACE/builds/repo.json" <<EOF
           {
-            "name": "Stream ID Repo",
-            "description": "Cloudstream Repository by Stream ID",
+            "name": "StreamID — Repo Indonesia",
+            "description": "Kumpulan ekstensi CloudStream 3 bahasa Indonesia untuk nonton Anime, Drakor, Drama Asia, dan Film Sub Indo",
             "manifestVersion": 1,
+            "iconUrl": "https://raw.githubusercontent.com/${{ github.repository }}/main/assets/icon.png",
             "pluginLists": [
               "https://raw.githubusercontent.com/${{ github.repository }}/builds/plugins.json"
             ]

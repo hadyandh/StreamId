@@ -1,0 +1,36 @@
+name: Request Ekstensi / Provider Baru
+description: Usulkan situs streaming anime, drakor, drama Asia, atau film sub Indo untuk ditambahkan ke StreamID.
+title: "[Request] <Nama Situs>"
+labels: ["enhancement", "provider-request"]
+body:
+  - type: input
+    id: site_name
+    attributes:
+      label: Nama Situs
+      placeholder: "Contoh: SitusAnimeID"
+    validations:
+      required: true
+
+  - type: input
+    id: site_url
+    attributes:
+      label: URL Situs
+      placeholder: "https://contoh.com"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: categories
+    attributes:
+      label: Kategori Konten
+      options:
+        - label: Anime / OVA / Anime Movie
+        - label: Drama Korea (Drakor) / Drama Asia (C-Drama, J-Drama, dll.)
+        - label: Film / Movie
+        - label: TV Series / Variety Show
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Catatan Tambahan
+      description: Jelaskan keunggulan situs ini (misalnya kualitas video, kelengkapan sub Indo, kecepatan server).

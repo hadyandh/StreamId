@@ -1,0 +1,64 @@
+name: Lapor Provider Error / Domain Berubah
+description: Laporkan ekstensi yang tidak bisa dibuka, video gagal diputar, atau domain situs yang berganti.
+title: "[Broken] <Nama Ekstensi>: <Ringkasan masalah>"
+labels: ["bug", "provider"]
+body:
+  - type: dropdown
+    id: provider
+    attributes:
+      label: Nama Ekstensi
+      description: Pilih ekstensi yang bermasalah.
+      options:
+        - AniHex
+        - Animasu
+        - AnimeIndo
+        - Anoboy
+        - Drakorindo
+        - Kuronime
+        - MyNimeku
+        - NontonAnimeID
+        - Oploverz
+        - OppaDrama
+        - Otakudesu
+        - Pyosub
+        - Samehadaku
+    validations:
+      required: true
+
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: Jenis Masalah
+      options:
+        - Domain situs berubah / tidak bisa diakses
+        - Halaman beranda atau pencarian kosong
+        - Daftar episode tidak muncul
+        - Video / mirror gagal diputar (No links found)
+        - Subtitle tidak muncul
+        - Lainnya
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Detail Masalah
+      description: Jelaskan judul anime/drama yang dicoba dan apa yang terjadi.
+      placeholder: "Contoh: Saat membuka episode terbaru One Piece di Otakudesu muncul 'No links found'."
+    validations:
+      required: true
+
+  - type: input
+    id: new_domain
+    attributes:
+      label: Domain Baru (Opsional)
+      description: Jika situs pindah domain, tulis alamat terbarunya di sini.
+      placeholder: "https://contoh-domain-baru.com"
+
+  - type: input
+    id: app_version
+    attributes:
+      label: Versi CloudStream 3
+      placeholder: "Contoh: CloudStream 4.x Pre-release (Android / Android TV)"
+    validations:
+      required: false
