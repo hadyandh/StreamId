@@ -16,6 +16,9 @@ Repository ekstensi CloudStream 3 buatan sendiri untuk streaming konten berbahas
 | **AniHex** | `id` | Anime, AnimeMovie, OVA | `https://anihex.com` |
 | **Animasu** | `id` | Anime, AnimeMovie, OVA | `https://v21.animasu.dog` |
 | **AnimeIndo** | `id` | Anime, AnimeMovie, OVA | `https://anime-indo.lol` |
+| **Pyosub** | `id` | AsianDrama, Anime, AnimeMovie, Movie, TvSeries | `https://pyosub.site` |
+| **OppaDrama** | `id` | AsianDrama, TvSeries, Movie, Anime | `https://oppadrama.io` |
+| **Drakorindo** | `id` | AsianDrama, TvSeries, Movie | `https://drakorindo.site` |
 
 ---
 
@@ -31,7 +34,7 @@ Setelah repository ini di-push ke GitHub dan workflow GitHub Actions selesai ber
      ```text
      https://raw.githubusercontent.com/hadyandh/StreamId/builds/repo.json
      ```
-4. Tekan **Add / Download**, lalu instal ekstensi yang diinginkan (**Kuronime**, **Otakudesu**, **Samehadaku**, **Oploverz**, **MyNimeku**, **NontonAnimeID**, **Anoboy**, **AniHex**, **Animasu**, **AnimeIndo**).
+4. Tekan **Add / Download**, lalu instal ekstensi yang diinginkan (**Kuronime**, **Otakudesu**, **Samehadaku**, **Oploverz**, **MyNimeku**, **NontonAnimeID**, **Anoboy**, **AniHex**, **Animasu**, **AnimeIndo**, **Pyosub**, **OppaDrama**, **Drakorindo**).
 
 ---
 
