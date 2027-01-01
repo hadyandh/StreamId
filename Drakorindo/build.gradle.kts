@@ -1,4 +1,4 @@
-version = 1
+version = 2
 
 cloudstream {
     description = "Nonton Streaming Drama Korea, Drama China, Drama Jepang, Variety Show, dan Film Subtitle Indonesia dari Drakorindo"

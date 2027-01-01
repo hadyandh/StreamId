@@ -1,4 +1,4 @@
-version = 2
+version = 4
 
 cloudstream {
     description = "Nonton Streaming Anime Subtitle Indonesia dari Otakudesu"
@@ -11,5 +11,5 @@ cloudstream {
     )
     requiresResources = false
     language = "id"
-    iconUrl = "https://otakudesu.show/wp-content/uploads/2017/06/Logo-1.png"
+    iconUrl = "https://otakudesu.host/wp-content/uploads/2017/06/Logo-1.png"
 }

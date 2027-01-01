@@ -110,23 +110,36 @@ class DrakorindoProvider : MainAPI() {
             }
 
             // Episode header paragraph (e.g., "Episode 1", "Episode 10 END")
-            val epHeaderMatch = Regex("""^Episode\s*(\d+)(?:\s*[-–]?\s*(.*))?$""", RegexOption.IGNORE_CASE)
-                .find(text)
+            val epHeaderRegex = Regex("""^Episode\s*(\d+)(?:\s*[-–:]?\s*(.*))?$""", RegexOption.IGNORE_CASE)
+            val epHeaderMatch = epHeaderRegex.find(text)
             if (epHeaderMatch != null && p.select("a[href]").isEmpty()) {
                 pendingEpisodeNum = epHeaderMatch.groupValues[1].toIntOrNull()
                 pendingEpisodeName = text
                 continue
             }
 
+            // Inline episode header + links in the same <p> separated by <br> (e.g. Running Man)
+            var inlineEpNum: Int? = null
+            var inlineEpName: String? = null
+            if (pendingEpisodeNum == null) {
+                val firstChunk = p.html().split(Regex("""<br\s*/?>""", RegexOption.IGNORE_CASE)).firstOrNull().orEmpty()
+                val firstLine = Jsoup.parseBodyFragment(firstChunk).text().trim()
+                val inlineMatch = epHeaderRegex.find(firstLine)
+                if (inlineMatch != null) {
+                    inlineEpNum = inlineMatch.groupValues[1].toIntOrNull()
+                    inlineEpName = firstLine
+                }
+            }
+
             // Quality/link paragraph
             val parsedLinks = extractQualityLinks(p)
             if (parsedLinks.isNotEmpty()) {
-                val epNum = pendingEpisodeNum
+                val epNum = pendingEpisodeNum ?: inlineEpNum
                 if (epNum != null) {
                     val payload = encodeLinksPayload(fixedUrl, parsedLinks)
                     episodes.add(
                         newEpisode(payload) {
-                            this.name = pendingEpisodeName ?: "Episode $epNum"
+                            this.name = pendingEpisodeName ?: inlineEpName ?: "Episode $epNum"
                             this.episode = epNum
                         }
                     )
@@ -307,6 +320,14 @@ class DrakorindoProvider : MainAPI() {
             lower.contains("bysewihe.com/") ||
             lower.contains("bysetayico.com/") ||
             lower.contains("bysezejataos.com/") ||
+            lower.contains("luluvdo.com/") ||
+            lower.contains("luluvido.com/") ||
+            lower.contains("luluvid.com/") ||
+            lower.contains("lulust.com/") ||
+            lower.contains("luplaylu.com/") ||
+            lower.contains("lplaygo.com/") ||
+            lower.contains("krakenfiles.com/") ||
+            lower.contains("hxfile.co/") ||
             lower.contains("filemoon.") ||
             lower.contains("pixeldrain.com/u/") ||
             lower.contains("voe.sx/") ||
@@ -326,10 +347,15 @@ class DrakorindoProvider : MainAPI() {
             ?: return false
         val qLabel = Regex("""\d{3,4}p""", RegexOption.IGNORE_CASE).find(qualityHint)?.value
         val qVal = qLabel?.let { getQualityFromName(it) } ?: Qualities.Unknown.value
+        val linkName = if (qVal == Qualities.Unknown.value && !qLabel.isNullOrBlank()) {
+            "PixelDrain $qLabel"
+        } else {
+            "PixelDrain"
+        }
         callback.invoke(
             newExtractorLink(
                 source = "PixelDrain",
-                name = if (!qLabel.isNullOrBlank()) "PixelDrain $qLabel" else "PixelDrain",
+                name = linkName,
                 url = "https://pixeldrain.com/api/file/$id",
                 type = ExtractorLinkType.VIDEO
             ) {

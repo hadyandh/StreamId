@@ -1,4 +1,4 @@
-version = 3
+version = 4
 
 cloudstream {
     description = "Nonton Streaming Anime Subtitle Indonesia dari Animasu"

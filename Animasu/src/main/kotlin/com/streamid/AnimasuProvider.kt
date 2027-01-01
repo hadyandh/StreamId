@@ -10,7 +10,7 @@ import org.jsoup.parser.Parser
 import java.net.URLEncoder
 
 class AnimasuProvider : MainAPI() {
-    override var mainUrl = "https://v21.animasu.dog"
+    override var mainUrl = "https://v18.animasu.dog"
     override var name = "Animasu"
     override val hasMainPage = true
     override var lang = "id"

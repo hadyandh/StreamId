@@ -2,6 +2,7 @@ package com.streamid
 
 import android.content.Context
 import com.lagradost.cloudstream3.extractors.ByseSX
+import com.lagradost.cloudstream3.extractors.LuluStream
 import com.lagradost.cloudstream3.plugins.CloudstreamPlugin
 import com.lagradost.cloudstream3.plugins.Plugin
 
@@ -13,6 +14,11 @@ class DrakorindoPlugin : Plugin() {
         registerExtractorAPI(ByseZoxexe())
         registerExtractorAPI(ByseWihe())
         registerExtractorAPI(ByseTayico())
+        registerExtractorAPI(LuluVido())
+        registerExtractorAPI(LuluVid())
+        registerExtractorAPI(LuluSt())
+        registerExtractorAPI(Luplaylu())
+        registerExtractorAPI(Lplaygo())
     }
 }
 
@@ -34,4 +40,29 @@ class ByseWihe : ByseSX() {
 class ByseTayico : ByseSX() {
     override var name = "ByseTayico"
     override var mainUrl = "https://bysetayico.com"
+}
+
+class LuluVido : LuluStream() {
+    override var name = "LuluStream"
+    override var mainUrl = "https://luluvido.com"
+}
+
+class LuluVid : LuluStream() {
+    override var name = "LuluStream"
+    override var mainUrl = "https://luluvid.com"
+}
+
+class LuluSt : LuluStream() {
+    override var name = "LuluStream"
+    override var mainUrl = "https://lulust.com"
+}
+
+class Luplaylu : LuluStream() {
+    override var name = "LuluStream"
+    override var mainUrl = "https://luplaylu.com"
+}
+
+class Lplaygo : LuluStream() {
+    override var name = "LuluStream"
+    override var mainUrl = "https://lplaygo.com"
 }

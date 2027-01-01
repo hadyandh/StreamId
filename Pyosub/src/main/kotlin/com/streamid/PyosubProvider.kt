@@ -288,10 +288,15 @@ class PyosubProvider : MainAPI() {
             ?: return false
         val qLabel = Regex("""\d{3,4}p""", RegexOption.IGNORE_CASE).find(qualityHint)?.value
         val qVal = qLabel?.let { getQualityFromName(it) } ?: Qualities.Unknown.value
+        val linkName = if (qVal == Qualities.Unknown.value && !qLabel.isNullOrBlank()) {
+            "PixelDrain $qLabel"
+        } else {
+            "PixelDrain"
+        }
         callback.invoke(
             newExtractorLink(
                 source = "PixelDrain",
-                name = if (!qLabel.isNullOrBlank()) "PixelDrain $qLabel" else "PixelDrain",
+                name = linkName,
                 url = "https://pixeldrain.com/api/file/$id",
                 type = ExtractorLinkType.VIDEO
             ) {

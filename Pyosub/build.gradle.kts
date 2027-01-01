@@ -1,4 +1,4 @@
-version = 1
+version = 2
 
 cloudstream {
     description = "Nonton dan Download Drama Jepang, Anime, dan Film Subtitle Indonesia dari Pyosub"

@@ -10,7 +10,7 @@ import org.jsoup.parser.Parser
 import java.net.URLEncoder
 
 class OtakudesuProvider : MainAPI() {
-    override var mainUrl = "https://otakudesu.show"
+    override var mainUrl = "https://otakudesu.host"
     override var name = "Otakudesu"
     override val hasMainPage = true
     override var lang = "id"
@@ -283,6 +283,10 @@ class OtakudesuProvider : MainAPI() {
                     )
                 } else true
             }
+            cleanUrl.contains("desustream.net", ignoreCase = true) -> {
+                loadExtractor(cleanUrl, referer, subtitleCallback, callback) ||
+                    extractDesustream(cleanUrl, qualityHint, referer, callback)
+            }
             else -> {
                 loadExtractor(cleanUrl, referer, subtitleCallback, callback)
             }
@@ -317,6 +321,63 @@ class OtakudesuProvider : MainAPI() {
             }
         )
         return true
+    }
+
+    private suspend fun extractDesustream(
+        url: String,
+        qualityHint: String,
+        referer: String,
+        callback: (ExtractorLink) -> Unit
+    ): Boolean {
+        val html = runCatching {
+            app.get(url, headers = mapOf("User-Agent" to USER_AGENT, "Referer" to referer)).text
+        }.getOrNull() ?: return false
+
+        val unescaped = Parser.unescapeEntities(html, false)
+            .replace(Regex("""\\+u003d""", RegexOption.IGNORE_CASE), "=")
+            .replace(Regex("""\\+u0026""", RegexOption.IGNORE_CASE), "&")
+            .replace("\\/", "/")
+
+        val sourceUrls = linkedSetOf<String>()
+        Regex("""<source[^>]+src=["'](https?://[^"']+)["']""", RegexOption.IGNORE_CASE)
+            .findAll(unescaped)
+            .forEach { sourceUrls.add(it.groupValues[1]) }
+
+        if (sourceUrls.isEmpty()) {
+            Regex("""https://[^"'\s\\<>]*googlevideo\.com/videoplayback[^"'\s\\<>]*""")
+                .findAll(unescaped)
+                .filter { !it.value.contains("sabr=1") }
+                .forEach { sourceUrls.add(it.value) }
+        }
+
+        if (sourceUrls.isEmpty()) return false
+
+        val itagRegex = Regex("""[?&]itag=(\d+)""")
+        var emitted = false
+        for (videoUrl in sourceUrls) {
+            val itag = itagRegex.find(videoUrl)?.groupValues?.get(1)?.toIntOrNull()
+            val quality = when (itag) {
+                37 -> Qualities.P1080.value
+                22 -> Qualities.P720.value
+                59 -> Qualities.P480.value
+                18 -> Qualities.P360.value
+                else -> getQualityFromName(qualityHint)
+            }
+            val isM3u8 = videoUrl.contains(".m3u8", ignoreCase = true)
+            callback.invoke(
+                newExtractorLink(
+                    source = "DesuStream",
+                    name = "DesuStream",
+                    url = videoUrl,
+                    type = if (isM3u8) ExtractorLinkType.M3U8 else ExtractorLinkType.VIDEO
+                ) {
+                    this.referer = url
+                    this.quality = quality
+                }
+            )
+            emitted = true
+        }
+        return emitted
     }
 
     private suspend fun extractBlogger(
